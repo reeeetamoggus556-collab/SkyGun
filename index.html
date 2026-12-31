@@ -133,17 +133,25 @@
     </div>
   </body>
 </html>
-})();
-    </script>
 
-<!-- Кнопка полноэкранного режима -->
-<button id="fullscreen-btn" style="
-  ...
-">⛶ Полный экран</button>
+<button id="fs-btn" style="position: fixed; top: 12px; right: 12px; z-index: 9999; padding: 8px 12px; cursor: pointer;">
+  ⛶ На весь экран
+</button>
 
 <script>
-  ...
-</script>
+  const fsBtn = document.getElementById('fs-btn');
 
-  </body>
-</html>
+  fsBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.log('Ошибка полноэкранного режима:', err);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '✕ Выйти' : '⛶ На весь экран';
+  });
+</script>
